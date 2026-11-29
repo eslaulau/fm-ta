@@ -2395,3 +2395,44 @@ D5至少完成38场英超后，以V1.8为直接父版基线，同时对照V1.7�
 3. 对历史配置先核验是否符合当前固定边界；不符合的版本只能提取合规的角色/职责/PI/非红框TI组件，不能整体复活违规阵型、OOP位置、心态或红框TI。
 4. 不把D3构建成功等同于D4游戏内导入或D5赛季有效。
 5. 后续所有配置比较、正反证据和新决策均写回本文件，不再建立外部来源资料库或第二份平行参考总账。
+
+
+---
+
+## N8-T01｜AMR 组织型边锋 Attack duty 单变量引擎测试（2026-11-29）
+
+### 版本与证据身份
+- A组父版本：N8；B组测试配方名：`FM27_EngineDividend_4Back_N8_T01_AMR_PlaymakingWinger_AttackDuty`。
+- N8 recipe blob SHA：`5cad772664c28895cd03793f3f2ca0bb9e46fe27`。
+- N8 recipe SHA-256（N8同次D3报告）：`2443dab19b31f2c73f92814208b02b9c11f636cef5d166b28792a8f064e29d4f`。
+- N8 FMF SHA-256：`9bbac0ec4f5d0fe046e36a73c966e290bf61850ce147e06647d21eea4b563b7d`（4,540 bytes）。
+- N8 D3：Run `46094637406` / Artifact `15242981395`；D4/D5未验证。
+- 本次子版本不是新的正式赛季候选，不改变 N8 当前候选身份；只用于单变量进球机制实验。
+
+### 完整父子差异
+父版本与 B 配方逐槽比较 11 个 slot、22 个 IP/OOP phase、全部 phase 字段和所有 TI key。**唯一战术配置差异为：**
+- slot `7` / IP / AMR / PlaymakingWinger：duty `S`（Support，native `0x400000`）→ `A`（Attack，native `0x800000`）。
+
+同时保持：
+- 同一个 AMR 位置和 PlaymakingWinger 角色；
+- 原 PI `PASSING_STRATEGY:SHORTER`；
+- slot 7 OOP MR / TrackingWideMidfielder / Defend 及两项 OOP PI；
+- 其他 10 个 slot 的全部 20 个 phase；
+- 29组TI完整向量、心态4、固定15项红框TI、IP四后卫和固定OOP位置。
+
+Recipe 名称/标题更改仅为区分 A/B 文件，不是额外战术变量。N8-T01 的 D1-D3 尚待本次构建 run 回读。
+
+### 原生机制证据
+`FM27-Exporter` 反编译的 `0x48B68D0` 对 IP AttackDuty compact ID `0x5F` 和 IP SupportDuty compact ID `0x5E` 进入不同候选空间评分/缩放分支。该函数读取球员战术上下文与空间候选，故这项职责变化确实影响原生位置候选计算。
+此证据没有说明 Attack duty 的系数必然增加前插/禁区到位，也没有证明会产生更多进球；方向和最终净效果必须通过比赛 A/B 验证。
+
+### 四类决策
+- **继承保留（结构性沿用，尚非效果准入）：** N8 的其余21个阶段配置；slot7 IP 的 AMR 位置、PlaymakingWinger 角色、Shorter Passing PI；slot7 OOP 阶段；完整29组TI；心态4、IP 4-2-3-1、固定OOP槽位及15项红框TI。上述项目仅作实验控制，不宣称单项已证明有效。
+- **替换淘汰（仅本次B配方）：** slot7 IP AMR PlaymakingWinger Support `0x400000` 不再写入，改用 Attack `0x800000`；不泛化淘汰其他位置的 Support duty。
+- **新增待验证：** slot7 IP AMR PlaymakingWinger Attack duty `0x800000`，测试其对候选位置、实际禁区触球、高质量射门和进球的影响。
+- **证据不足：** Attack duty 是否优于 Support duty；`0x48B68D0` 两分支的完整系数与最终方向；是否提高 xG/90、禁区射门/90 或进球/90。
+
+### D4/D5 计划
+- D4：导入 B 版 FMF，核对 AMR 中文角色/进攻职责、其余 TI/PI/角色和 OOP 没有变化。
+- D5 pilot：A=N8，B=N8-T01，每组先记录10场联赛。比较全队 xG/90、进球/90、禁区射门/90、禁区触球/90、射门/90、xG/shot，以及 AMR 个人 xG/射门/关键传球/禁区触球。
+- 只将 pilot 视为方向性信号；小样本进球波动不构成职责准入。正向信号需扩展到20–30场或完整赛季。
