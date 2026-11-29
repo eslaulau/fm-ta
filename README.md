@@ -131,3 +131,12 @@ Catenaccio、Control Possession、Direct Counter Attack、Fluid Counter Attack�
 - D3：本次 FMF 已生成，离线 FMF/TAC 及源码覆盖范围内字段独立回读通过；同次报告、文件长度和 SHA-256 一致，artifact 已取回并交付。
 
 **D3 是原生 FMF 单次构建操作的技术验收终点，不是持续战术研发的最终终点。** 本项目状态按 D0 战术方案、D1 原生权限、D2 配方结构、D3 FMF 生成/回读、D4 游戏内导入/显示、D5 比赛/赛季表现分阶段记录。D3 通过即可交付文件；只有 D4/D5 实际执行后才能宣称相应验证通过。原始权限 CSV、HAR、原生 FMF 样本和历史报告必须保留；派生数据必须标明来源。
+
+
+## 与 FM27 原生引擎逆向研发项目的职责边界
+
+本仓库是 FM27 游戏可见战术参数与 FMF 生成的权威来源：维护角色/职责、PI/TI 选项、原生权限、编码映射、配方校验和 FMF 生成/独立回读。它不负责证明某个参数在比赛引擎中产生什么行为，也不单独得出胜率结论。
+
+配套研究主仓库为 [FM27-Exporter](https://github.com/eslaulau/FM27-Exporter)，负责原生引擎逆向、运行时数据流、行为机制、比赛数据、实验和统计验证。跨仓库研究遵循单向职责：本仓库提供参数定义和可序列化输入；Exporter 提供引擎行为证据和实验结论。不得在两仓库复制维护两套参数目录，也不得把未经验证的战术假设写成本仓库的原生规则。
+
+完整项目目标、阶段和证据等级见 [FM27-Exporter 项目文档入口](https://github.com/eslaulau/FM27-Exporter/tree/main/docs/project)。
