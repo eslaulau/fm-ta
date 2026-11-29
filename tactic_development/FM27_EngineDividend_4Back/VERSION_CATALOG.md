@@ -122,3 +122,17 @@
 - 父版本N3；父FMF SHA-256：`a28c32350f5923b98a37a428debacc12e1d4d83838248fca9cc919e9d5671dcf`。
 - FMF SHA-256：`c2a156552ab790d06f0f439d4cef8a8e537711444f1994648640966946db2bac`（4,564 bytes）。
 - D1-D3通过；D4/D5待验证。
+
+
+## N8-T01｜AMR Attack Duty 单变量测试分支（不替代N8正式候选）
+
+- 用途：原生引擎机制 A/B 测试，不作为正式赛季候选，不改变当前 N8 候选身份。
+- A组：N8；B组：N8-T01。
+- 父Recipe SHA-256：`2443dab19b31f2c73f92814208b02b9c11f636cef5d166b28792a8f064e29d4f`。
+- 父FMF SHA-256：`9bbac0ec4f5d0fe046e36a73c966e290bf61850ce147e06647d21eea4b563b7d`（4,540 bytes）。
+- 唯一配置差异：slot 7 / IP / AMR / PlaymakingWinger：Support `0x400000` → Attack `0x800000`；原 PI「传球距离：短传」保持不变。其余21个阶段、OOP、TI、心态4、阵型和固定边界均保持不变。
+- 审计：[N8_T01_AMR_PlaymakingWinger_AttackDuty_DESIGN_AND_AUDIT.md](N8_T01_AMR_PlaymakingWinger_AttackDuty_DESIGN_AND_AUDIT.md)
+- 构建请求：[N8_T01_AMR_PlaymakingWinger_Attack_BUILD_REQUEST.json](N8_T01_AMR_PlaymakingWinger_Attack_BUILD_REQUEST.json)
+- 请求提交：[81b4cfe09104b5c79526c8ef766cc43d886bb919](https://github.com/eslaulau/fm-ta/commit/81b4cfe09104b5c79526c8ef766cc43d886bb919)
+- D1-D3：提交已完成；尚待取得 Actions 同次 FMF 与 report 并核验。
+- D4/D5：未验证；需要 A/B 比赛记录后再决定该职责是否有正向进球效果。
