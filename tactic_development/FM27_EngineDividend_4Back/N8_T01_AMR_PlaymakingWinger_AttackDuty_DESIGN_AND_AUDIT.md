@@ -108,3 +108,21 @@
 
 10 场仅为方向性筛选。若 B 组 xG/90、禁区射门/90、禁区触球/90 中至少两项改善且 xG/shot 不下降，再扩展到20–30场或完整赛季；单凭短期进球数不作结论。
 
+
+
+## 9. 与已破解 XG 加权模型的直接联系（2026-11-29更新）
+
+FM27原生分析已确认：
+- `0x48B68D0) 对 IP AttackDuty `0x5F) 与 SupportDuty `0x5E) 走不同的候选空间评分/缩放分支。
+- `0x15050) 构建 XG_SHOT_DATA 时，射手输入位置会根据分支条件取当前活动位置或 accepted movement/action record 的候选位置；同时读取玩家朝向、进攻锚点、射门通道内对手和 MATCH_BALL future samples。
+- `0x170A0) 将 XG_SHOT_DATA 中配置选中的7类特征按模型权重加权、加bias，并作指数倒数型 sigmoid/logistic 变换，写入对象 `+0x2C/+0x30)。配置还按 MATCH `+0xA3A) 和 object `+0x34) 分类选择。
+
+因此本测试的输入到评分链为：
+
+`AMR IP duty (Support vs Attack) → native candidate/action position branch → 0x15050射门几何/朝向/通道遮挡特征 → 0x170A0 category-conditioned weighted sigmoid score`
+
+**为什么这项 A/B 有价值：** 它可以在保持全部其他战术设置相同的情况下，检验 duty 改变是否把 AMR 放到更有利的距离/角度、身体朝向和较少防守遮挡的射门位置，进而改变 XG model score 以及真实比赛的 xG/射门/进球指标。
+
+**仍不能预判方向：** 实际 feature subset、权重、bias、模型key映射尚未从Registry数据表提取；因此不能说Attack duty必然提高分数或进球。A/B仍是可证伪实验，不能预先给B组加分。
+
+XG专题报告：`FM27_27.1.1_ShotZoneSpatialGate_Run_46212070549_20261129.md` 第9节；下一轮Registry数据扫描Run `46214434242` 进行中。
