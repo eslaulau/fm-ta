@@ -2409,9 +2409,9 @@ D5至少完成38场英超后，以V1.8为直接父版基线，同时对照V1.7�
 
 ### 唯一配置差异与核对
 - slot `7` / IP / AMR / PlaymakingWinger duty：A Support `4194304 / 0x400000`；B Attack `8388608 / 0x800000`。
-- 同一个 AMR 位置/角色和 PI `PASSING_STRATEGY:SHORTER)；OOP MR / TrackingWideMidfielder / Defend及其PI相同。
+- 同一个 AMR 位置/角色和 PI `PASSING_STRATEGY:SHORTER`；OOP MR / TrackingWideMidfielder / Defend及其PI相同。
 - 22阶段回读 map 的逐字段比较只有上述 slot7/IP/duty 一个差异；其余21阶段全部一致。
-- A/B team-instruction bit vector相同；29组TI相同；mental=4；IP 4-2-3-1；OOP 11槽；style FourCC `4c4c554e)；opaque sections preservation相同。
+- A/B team-instruction bit vector相同；29组TI相同；mental=4；IP 4-2-3-1；OOP 11槽；style FourCC `4c4c554e`；opaque sections preservation相同。
 
 ### D3 实际构建结果
 - A Support：Run `46212585424` / Artifact `15290262538` / 4,648 bytes / FMF SHA-256 `2fba1eab5016e2e325a29fa291401b193687c9be221ef5b2496784371a105044` / report SHA-256 `b0733a49a9f43b8230caa699f040d3a0a5eb8a39f66891c4ce366d0d36fc5970`。
@@ -2422,7 +2422,7 @@ D5至少完成38场英超后，以V1.8为直接父版基线，同时对照V1.7�
 ### 四类决策
 - **继承保留（结构性控制变量，尚非效果准入）：** N8其余21阶段、AMR位置与PlaymakingWinger角色、Shorter Passing PI、slot7 OOP阶段、29组TI、mental4、IP 4-2-3-1、固定OOP槽位和15项红框TI。
 - **替换淘汰（仅B配方）：** slot7 IP AMR PlaymakingWinger Support `0x400000` 替换为 Attack `0x800000`；不泛化淘汰其他位置的Support。
-- **新增待验证：** AMR PlaymakingWinger Attack duty `0x800000) 是否改变高价值位置/禁区触球/射门质量并提高团队进球。
+- **新增待验证：** AMR PlaymakingWinger Attack duty `0x800000` 是否改变高价值位置/禁区触球/射门质量并提高团队进球。
 - **证据不足：** Attack相对Support的实际进球优势；`0x48B68D0` 两个分支完整系数与最终空间方向。
 
 ### D4/D5 下一步
