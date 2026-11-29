@@ -3,9 +3,9 @@
   "name": "FM27_EngineDividend_4Back_N8_T01_AMR_PlaymakingWinger_AttackDuty",
   "ment": 4,
   "base": {
-    "g": "FM27 Native Parent Snapshot (V0.5)",
+    "g": "FM27 Native Parent Snapshot (V0.9)",
     "ip": "4-2-3-1",
-    "oop": "V0.5 fixed OOP position mapping"
+    "oop": "V0.9 fixed OOP position mapping"
   },
   "ti": {
     "PASSING_DIRECTNESS": "MORE_DIRECT",
