@@ -42,63 +42,69 @@
 
 不得预先将 B 组称为更强，也不得仅凭 Attack 职责名称推断会进球更多。
 
-## 5. D1–D3 技术审计
+## 5. D1–D3 技术审计（已通过）
 
-- D1：AMR / IP / PlaymakingWinger / Attack duty 必须由当前原生 catalog preflight 验证；原有 Shorter PI 必须同样通过权限校验。
-- D2：11 个槽位、22 个阶段、IP四后卫、OOP固定槽位、心态4、15项红框TI和29项TI完整向量核对。
-- D3：以本次 Actions 同次 FMF + report 为准；核对8项原生独立回读和 FMF SHA-256/字节数。
-- D4：游戏内导入和中文显示待实测。
-- D5：比赛效果待 A/B 数据；D3 不是战术效果证明。
+第一次 B 组构建尝试使用旧的 `FM27 Native Parent Snapshot (V0.5)` 名称，失败于当前 style registry 已移除该旧载体（Run `46212467146`，失败发生在载体解析；角色/职责预检测试已通过）。没有交付该次失败产物。
+
+为得到严格可比的 A/B 文件，最终 A、B 两组都改用同一个当前登记且已验证的 V0.9 native carrier：
+- Carrier：`FM27 Native Parent Snapshot (V0.9)`
+- Carrier FMF SHA-256：`5dc33a05f032345ca9c674b02d48e7619b32303e3e0eb54930598941df3456a1`
+- 它只作为同一二进制格式载体；实际战术基线仍为 N8。A/B 的22个阶段均由完整 recipe 覆盖，29组TI显式配置。
+
+### A 组：Support duty（控制组）
+- Run `46212585424`（run #178），[Actions](https://github.com/eslaulau/fm-ta/actions/runs/46212585424)
+- Artifact ID：`15290262538`
+- FMF：`N8_T01_AMR_PlaymakingWinger_Support_BUILD_REQUEST_run178.fmf`
+- 大小：4,648 bytes
+- FMF SHA-256：`2fba1eab5016e2e325a29fa291401b193687c9be221ef5b2496784371a105044`
+- 同次 report SHA-256：`b0733a49a9f43b8230caa699f040d3a0a5eb8a39f66891c4ce366d0d36fc5970`
+- 回读 AMR duty：`4194304`（Support）
+
+### B 组：Attack duty（测试组）
+- Run `46212566424`（run #177），[Actions](https://github.com/eslaulau/fm-ta/actions/runs/46212566424)
+- Artifact ID：`15290645468`
+- FMF：`N8_T01_AMR_PlaymakingWinger_Attack_BUILD_REQUEST_run177.fmf`
+- 大小：4,644 bytes
+- FMF SHA-256：`2fbb3d4f0026454c4060f5b6c79d1f5ebc9b9d6e26fc43f0517488c69a1d4d46`
+- 同次 report SHA-256：`6789447cb05c0bed83c2339eb3a63c9fe4691b124ee1446e41ddeac11c040490`
+- 回读 AMR duty：`8388608`（Attack）
+
+### D3 独立回读与 A/B 结构对照
+两次 run 均通过：
+- FMF outer roundtrip
+- 所有成员解密与 Zstandard checksum
+- TAC 完整解析
+- 11组 IP/OOP phase pairs
+- 22阶段 positions/roles/duty/PI 精确回读
+- 当前 catalog PI 权限
+- team-instruction vector 回读
+- native style string / FourCC 回读
+
+报告逐字段比较结果：
+- A、B 的22阶段 readback map **只有一项不同**：slot `7` / IP / AMR / PlaymakingWinger / duty（A `4194304`，B `8388608`）。
+- 其他21个阶段的 position/role/duty/PI 全部一致。
+- 29组TI配方相同；readback team-instruction bit vector完全相同。
+- 心态4、4-2-3-1、OOP槽位、style code `4c4c554e` 和共同 V0.9 carrier完全相同。
+- 不透明结构 preservation：22个 ID entries、3个 footer lists、12个 footer records；image member byte-identical。
+- D4 游戏内导入、D5比赛效果仍未执行。
 
 ## 6. 比赛 A/B 试验协议
 
 ### A 组
-使用 N8 原版 FMF；保持原首发、球员和 N8 全部设置。
+导入 `N8_T01_A_AMR_PlaymakingWinger_Support.fmf`，AMR 组织型边锋 / 策应。
 
 ### B 组
-使用 N8-T01；只把 AMR 组织型边锋由策应切换为进攻。其他设置与 A 组完全相同。
+导入 `N8_T01_B_AMR_PlaymakingWinger_Attack.fmf`，AMR 组织型边锋 / 进攻。
 
 ### Pilot
-每组先记录 10 场联赛样本。尽可能保持阵容、球员状态、对手强弱、主客场和比赛策略可比。若不能在同一赛季同一条件下重复比赛，应按对手强弱/主客场分层记录，避免把不同赛程差异误当成职责效果。
+每组先记录 10 场联赛样本。尽可能使用同一初始存档的两个副本、相同赛程、相同首发阵容和相同比赛管理方式，以降低主客场、对手强弱、球员状态和阵容变化的干扰。记录：
 
-每组比较：
 1. 全队 xG/90、实际进球/90；
 2. 禁区内射门/90、总射门/90、射正/90；
-3. xG/shot、非点球 xG/shot；
+3. xG/shot；
 4. 禁区触球/90；
-5. AMR 球员个人 xG、射门、关键传球、进入禁区触球；
-6. 右侧进攻输出（传中、关键传球、成功进入进攻三区次数，如导出数据提供）。
+5. AMR 个人 xG、射门、关键传球、进入禁区触球；
+6. 右路传中与进攻三区推进数据（导出数据有对应字段时）。
 
-**判读：**
-- B 若同时改善 xG/90、禁区射门/90、禁区触球/90 中至少两项，且 xG/shot 不明显下降，可列为正向信号，进入更长验证。
-- 若只增加射门量而 xG/shot、禁区射门占比下降，不判定为提升。
-- 若进球差异但 xG 和机会质量无改善，视为小样本终结波动，不将 duty 判为有效。
-- 10场是筛选，不是最终准入；最好扩展到至少 20–30 场或完整赛季。
-
-## 7. 四类配置决策
-
-### 继承保留（结构性沿用，尚非效果准入）
-- 继承 N8 的 IP 阵型 4-2-3-1、OOP 11 个固定位置、心态4、29组 TI 全向量和15项红框TI。
-- 继承 22 个阶段中的其余21个阶段配置。
-- 继承 slot 7 / IP / AMR / PlaymakingWinger 角色和 PI `PASSING_STRATEGY:SHORTER`；仅职责作为测试变量。
-- 所有继承项只标记为结构性沿用，不宣称单项进球效果已被 D5 证明。
-
-### 替换淘汰（仅在 B 测试配方中）
-- slot 7 / IP / AMR / PlaymakingWinger：Support duty `0x400000` 不再写入 B 配方；被 Attack duty `0x800000` 替换。
-- 该替换不表示 Support 在其他位置/阵容中普遍无效。
-
-### 新增待验证
-- slot 7 / IP / AMR / PlaymakingWinger / Attack duty `0x800000`。
-- 可证伪假设：相较 N8 Support duty，Attack duty 会改变 AMR 的位置候选/实际位置分布，且可能提高禁区参与度与高质量机会。
-
-### 证据不足
-- Attack duty 是否提高进球、xG 或比赛胜率。
-- `0x48B68D0` 两分支的完整系数/方向及它们对 AMR 的最终净影响。
-- 其他任何 PI/TI/角色变化的进球效果；本实验没有测试它们。
-
-## 8. 参考
-
-- 引擎报告：`FM27-Exporter/docs/reverse-engineering/FM27_27.1.1_PositionCache_CandidateHandoff_Run_461494_20261128.md` 第 21 节（`0x48B68D0` role/duty 分支）及第 23 节（实际位置提交链）。
-- N8 baseline：`N8.json`、`N8_DESIGN_AND_AUDIT.md`、`builds/N8.report.json`。
-- 进球向研究：`FM27-Exporter/docs/reverse-engineering/FM27_27.1.1_GoalAttack_Test_01_AttackDuty_vs_SupportDuty.md`。
+10 场仅为方向性筛选。若 B 组 xG/90、禁区射门/90、禁区触球/90 中至少两项改善且 xG/shot 不下降，再扩展到20–30场或完整赛季；单凭短期进球数不作结论。
 
