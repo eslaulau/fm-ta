@@ -1,6 +1,14 @@
 # FM27 引擎红利四后卫｜版本与产物总目录
 
-## 当前构建候选：N8（三线整体组合；D3已通过，D4/D5待验证）
+## 当前有效主线：N1基准 → N2完整后继候选（2026-11-29）
+
+- **N1：已完成D5的当前基准/实际父版本**。IP 4-1-2-3；英超38场20胜10平8负、70分、77:45，xG70.23、xGA42.72；未达到100分/100球目标。
+- **N2：下一份完整战术候选，D1-D3已通过，D4/D5待验证**。实际父版本N1；父FMF SHA-256 `ee945b19e4134e16f722eef624f9cfa1e1f7584d2157ee1414c5a8c78b595deb`。双侧InsideForward（进攻），MCL ChannelMidfielder（进攻），保留单后腰和固定OOP四后卫映射；心态4、15项红框TI不变。
+- N2构建Run [45957641658](https://github.com/eslaulau/fm-ta/actions/runs/45957641658)；FMF 4,576 bytes，SHA-256 `dd15cb0fed579eccd6fc479c33d3d205388ae3b44990f08f2a5942bedc94f9ed`；recipe SHA-256 `ab987dbefda0c70a5969df4508faf700e8efda9976b20f640d62b2397c9fc099`。
+- 原生机制回扣已补入 [N2_DESIGN_AND_AUDIT.md](N2_DESIGN_AND_AUDIT.md)：AttackDuty候选缩放0.45；SupportDuty普通分支表0.15/0.30；InsideForward方向搜索有专属分支。以上仅提供机制依据，不代表赛季成绩已验证。
+- [N2配方](N2.json) · [N2设计审计](N2_DESIGN_AND_AUDIT.md) · [N2 FMF](builds/N2.fmf) · [N2独立回读](builds/N2.report.json)
+
+## N8历史构建候选（D3已通过；不属于当前主线）
 
 - N8以N3为实际战术父版本，同时重构前场组合、中场组合、后场组合；不是每条线只换一个角色。
 - 前场：AMR组织型边锋策应、AML内锋进攻、AMC前场组织核心进攻、ST抢点前锋进攻。
